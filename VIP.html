@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PRO EXAM</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .page {
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            color: #38bdf8;
+            font-size: 32px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            max-height: 250px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            margin: 20px auto;
+            background: black;
+        }
+
+        #filmPage {
+            display: none;
+        }
+
+        #message {
+            display: none;
+            color: #facc15;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- الصفحة الأولى -->
+
+    <div id="homePage" class="page">
+
+        <h1>🎓 PRO EXAM</h1>
+
+        <h2>النجاح بلا صداع!</h2>
+                <button onclick="showFilm()">
+            اضغط هنا
+        </button>
+
+    </div>
+
+
+    <!-- الصفحة الثانية -->
+
+    <div id="filmPage" class="page">
+
+        <h1>🎬 المفاجأة!</h1>
+
+        <video id="myVideo" controls playsinline preload="none">
+
+            <source
+                src="WhatsApp Video 2026-11-26 at 21.52.26.mp4"
+                type="video/mp4">
+
+            المتصفح لا يدعم تشغيل الفيديو.
+
+        </video>
+
+        <button onclick="showMessage()">
+            اكتشف الحقيقة 
+        </button>
+
+        <div id="message">
+
+            <h2> شدينااااك!</h2>
+
+            <p>
+                النجاح ما كاينش بلا مجهود
+              ! نوض تحفض 
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // الانتقال إلى الصفحة الثانية وتشغيل الفيديو
+
+        function showFilm() {
+
+            document.getElementById("homePage").style.display = "none";
+
+            document.getElementById("filmPage").style.display = "flex";
+
+            const video = document.getElementById("myVideo");
+
+            video.play().catch(() => {
+                // إذا منع المتصفح التشغيل التلقائي،
+                // يمكن للزائر الضغط على زر التشغيل.
+            });
+
+        }
+
+
+        // إظهار رسالة المقلب
+
+        function showMessage() {
+
+            document.getElementById("message").style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>
